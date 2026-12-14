@@ -365,7 +365,7 @@ private:
 
         // check that there's a "clock app" menuitem even when there are no appointments
         section = g_menu_model_get_item_link(submenu, Menu::Appointments, G_MENU_LINK_SECTION);
-        const char* expected_action = "phone.open-alarm-app";
+        const char* expected_action = "phone.open-clock-app";
         EXPECT_EQ(1, g_menu_model_get_n_items(section));
         gchar* action = nullptr;
         EXPECT_TRUE(g_menu_model_get_item_attribute(section, 0, G_MENU_ATTRIBUTE_ACTION, "s", &action));
@@ -573,5 +573,4 @@ TEST_F(MenuFixture, Settings)
     for(auto& menu : m_menus)
       InspectSettings(menu->menu_model(), menu->profile());
 }
-
 

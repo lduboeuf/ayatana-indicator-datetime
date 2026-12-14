@@ -41,6 +41,7 @@ public:
 
     bool desktop_has_calendar_app() const override;
     std::string open_alarm_app() override;
+    std::string open_clock_app() override;
     std::string open_appointment(const Appointment&, const DateTime&) override;
     std::string open_calendar_app(const DateTime&) override;
     std::string open_settings_app() override;

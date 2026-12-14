@@ -35,6 +35,7 @@ public:
     ~MockActions() =default;
 
     enum Action { OpenAlarmApp,
+                  OpenClockApp,
                   OpenAppt,
                   OpenCalendarApp,
                   OpenSettingsApp,
@@ -52,6 +53,11 @@ public:
     }
     std::string open_alarm_app() {
         m_history.push_back(OpenAlarmApp);
+
+        return "";
+    }
+    std::string open_clock_app() {
+        m_history.push_back(OpenClockApp);
 
         return "";
     }

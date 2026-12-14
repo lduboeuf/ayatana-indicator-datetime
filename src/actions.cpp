@@ -85,6 +85,10 @@ void on_alarm_activated (GSimpleAction*, GVariant*, gpointer gself)
 {
     static_cast<Actions*>(gself)->open_alarm_app();
 }
+void on_clock_activated (GSimpleAction*, GVariant*, gpointer gself)
+{
+    static_cast<Actions*>(gself)->open_clock_app();
+}
 void on_calendar_activated (GSimpleAction*, GVariant* vt, gpointer gself)
 {
     const auto dt = datetime_from_timet_variant(vt);
@@ -190,11 +194,13 @@ Actions::Actions(const std::shared_ptr<State>& state):
 
         { "desktop.open-appointment",  on_appointment_activated, "(sx)", nullptr },
         { "desktop.open-alarm-app",    on_alarm_activated },
+        { "desktop.open-clock-app",    on_clock_activated },
         { "desktop.open-calendar-app", on_calendar_activated, "x", nullptr },
         { "desktop.open-settings-app", on_settings_activated },
 
         { "phone.open-appointment",    on_appointment_activated, "(sx)", nullptr },
         { "phone.open-alarm-app",      on_alarm_activated },
+        { "phone.open-clock-app",      on_clock_activated },
         { "phone.open-calendar-app",   on_calendar_activated, "x", nullptr },
         { "phone.open-settings-app",   on_settings_activated },
 

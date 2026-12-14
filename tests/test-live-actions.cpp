@@ -125,6 +125,19 @@ TEST_F(TestLiveActionsFixture, DesktopOpenAlarmApp)
     EXPECT_EQ(expected, sReturn);
 }
 
+TEST_F(TestLiveActionsFixture, DesktopOpenClockApp)
+{
+    std::string sReturn = m_actions->open_clock_app();
+    std::string expected = "evolution -c calendar";
+
+    if (ayatana_common_utils_is_lomiri())
+    {
+        expected = "clock://";
+    }
+
+    EXPECT_EQ(expected, sReturn);
+}
+
 TEST_F(TestLiveActionsFixture, DesktopOpenAppointment)
 {
     if (ayatana_common_utils_is_lomiri())
@@ -181,13 +194,22 @@ TEST_F(TestLiveActionsFixture, DesktopOpenSettingsApp)
 
 namespace
 {
-    const std::string clock_app_url = "alarm://";
+    const std::string clock_app_url = "clock://";
+    const std::string alarm_app_url = "alarm://";
 }
 
 TEST_F(TestLiveActionsFixture, PhoneOpenAlarmApp)
 {
     setenv("XDG_CURRENT_DESKTOP", "Lomiri", 1);
     std::string sReturn = m_actions->open_alarm_app();
+    EXPECT_EQ(alarm_app_url, sReturn);
+    unsetenv("XDG_CURRENT_DESKTOP");
+}
+
+TEST_F(TestLiveActionsFixture, PhoneOpenClockApp)
+{
+    setenv("XDG_CURRENT_DESKTOP", "Lomiri", 1);
+    std::string sReturn = m_actions->open_clock_app();
     EXPECT_EQ(clock_app_url, sReturn);
     unsetenv("XDG_CURRENT_DESKTOP");
 }
@@ -209,7 +231,7 @@ TEST_F(TestLiveActionsFixture, PhoneOpenAppointment)
 
     a.type = Appointment::ALARM;
     sReturn = m_actions->open_appointment(a, a.begin);
-    EXPECT_EQ(clock_app_url, sReturn);
+    EXPECT_EQ(alarm_app_url, sReturn);
     unsetenv("XDG_CURRENT_DESKTOP");
 }
 

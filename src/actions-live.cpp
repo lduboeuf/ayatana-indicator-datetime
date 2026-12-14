@@ -66,6 +66,24 @@ std::string LiveActions::open_alarm_app()
     return sReturn;
 }
 
+std::string LiveActions::open_clock_app()
+{
+    std::string sReturn = "";
+
+    if (ayatana_common_utils_is_lomiri())
+    {
+        sReturn = "clock://";
+        ayatana_common_utils_open_url(sReturn.c_str());
+    }
+    else
+    {
+        sReturn = "evolution -c calendar";
+        ayatana_common_utils_execute_command(sReturn.c_str());
+    }
+
+    return sReturn;
+}
+
 std::string LiveActions::open_calendar_app(const DateTime& dt)
 {
     std::string sReturn = "";

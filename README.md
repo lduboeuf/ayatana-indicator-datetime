@@ -51,6 +51,12 @@ Ubuntu Indicator (package name: indicator-datetime) is not installed.
     - State: None
     - Parameter: None
 
+ * **desktop.open-clock-app**<br />
+   **phone.open-clock-app**
+    - Description: open the clock application.
+    - State: None
+    - Parameter: None
+
  * **desktop.open-calendar-app**<br />
    **phone.open-calendar-app**
     - State: None

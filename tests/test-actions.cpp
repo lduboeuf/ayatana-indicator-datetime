@@ -155,10 +155,12 @@ TEST_F(ActionsFixture, ActionsExist)
                             "set-location",
                             "desktop.open-appointment",
                             "desktop.open-alarm-app",
+                            "desktop.open-clock-app",
                             "desktop.open-calendar-app",
                             "desktop.open-settings-app",
                             "phone.open-appointment",
                             "phone.open-alarm-app",
+                            "phone.open-clock-app",
                             "phone.open-calendar-app",
                             "phone.open-settings-app"
                           };
@@ -177,6 +179,12 @@ TEST_F(ActionsFixture, DesktopOpenAlarmApp)
 {
     test_action_with_no_args("desktop.open-alarm-app",
                              MockActions::OpenAlarmApp);
+}
+
+TEST_F(ActionsFixture, DesktopOpenClockApp)
+{
+    test_action_with_no_args("desktop.open-clock-app",
+                             MockActions::OpenClockApp);
 }
 
 TEST_F(ActionsFixture, DesktopOpenAppointment)
@@ -205,6 +213,12 @@ TEST_F(ActionsFixture, PhoneOpenAlarmApp)
 {
     test_action_with_no_args("phone.open-alarm-app",
                              MockActions::OpenAlarmApp);
+}
+
+TEST_F(ActionsFixture, PhoneOpenClockApp)
+{
+    test_action_with_no_args("phone.open-clock-app",
+                             MockActions::OpenClockApp);
 }
 
 TEST_F(ActionsFixture, PhoneOpenAppointment)
